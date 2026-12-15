@@ -209,7 +209,7 @@ export const profileData: ProfileData = {
       tagline: "21-Page Institutional Coverage Initiation, 5-Yr DCF & Forensic Quality of Earnings Audit",
       description: [
         "Conducted end-to-end fundamental research on India's B2B SaaS FinTech leader automating spend workflows across 19 partner banks.",
-        "Engineered a comprehensive 5-year explicit FCFF DCF model, determining a Base-Case intrinsic fair value of ₹270.00/share (+46.1% upside from ₹184.75 CMP).",
+        "Engineered a comprehensive 5-year explicit FCFF DCF model, determining a Base-Case intrinsic fair value of ₹270.00/share (+46.1% upside from the ₹184.75 reference price on 2 Sep 2026).",
         "Performed a forensic reconciliation isolating true operating EBIT (₹1,571.2M) from ₹380M non-operating Treasury Other Income to avoid double-counting in enterprise valuation.",
         "Audited 5 strategic M&A transactions (Dice Technology, Span Across/TaxSpanner, Mobileware, Rivpe, Unobanc) and modeled working capital normalization.",
       ],
@@ -220,7 +220,7 @@ export const profileData: ProfileData = {
       isFeatured: true,
       metricsSummary: [
         { label: "Recommendation", value: "ACCUMULATE" },
-        { label: "CMP", value: "₹184.75" },
+        { label: "Price as of 2 Sep 2026", value: "₹184.75" },
         { label: "Target Fair Value", value: "₹270.00" },
         { label: "Expected Upside", value: "+46.1%" },
       ],

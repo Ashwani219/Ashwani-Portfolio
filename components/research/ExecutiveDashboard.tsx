@@ -12,7 +12,7 @@ export const ExecutiveDashboard: React.FC = () => {
       {/* 60-Second Cockpit Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="p-4 rounded-xl fin-card border-l-4 border-l-cyan-500">
-          <div className="text-[10px] font-mono uppercase text-slate-400">Current Market Price (CMP)</div>
+          <div className="text-[10px] font-mono uppercase text-slate-400">Price as of 2 Sep 2026</div>
           <div className="font-mono-num text-2xl font-bold text-white mt-1">₹{r.currentPrice.toFixed(2)}</div>
           <div className="text-[11px] font-mono text-slate-400 mt-1">52W Low: ₹{r.fiftyTwoWeekLow} | High: ₹{r.fiftyTwoWeekHigh}</div>
         </div>

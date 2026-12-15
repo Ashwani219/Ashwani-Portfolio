@@ -122,7 +122,7 @@ export default function ZaggleResearchPage() {
                 </span>
               </div>
               <div className="flex justify-between items-baseline border-b border-slate-800 pb-2">
-                <span className="text-xs font-mono text-slate-400">CURRENT PRICE:</span>
+                <span className="text-xs font-mono text-slate-400">PRICE AS OF 2 SEP 2026:</span>
                 <span className="font-mono-num text-xl font-bold text-white">₹{r.currentPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-baseline">

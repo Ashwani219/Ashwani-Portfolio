@@ -86,7 +86,7 @@ export const FeaturedResearch: React.FC = () => {
           {/* Core Valuation Matrix Cockpit */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-lg bg-[#07090e]/80 border border-[#1a2336] mb-6">
             <div>
-              <div className="text-[10px] font-mono text-slate-400 uppercase">CURRENT PRICE (CMP)</div>
+              <div className="text-[10px] font-mono text-slate-400 uppercase">PRICE AS OF 2 SEP 2026</div>
               <div className="font-mono-num text-lg font-bold text-slate-100">
                 ₹{zaggleResearchReport.currentPrice.toFixed(2)}
               </div>

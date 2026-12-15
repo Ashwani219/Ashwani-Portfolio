@@ -125,7 +125,7 @@ export const MarketTerminalTransition: React.FC<MarketTerminalTransitionProps> =
 
         {/* Ticker & Price Lines in 3D Motion */}
         <div className="absolute inset-x-0 top-1/3 flex justify-between px-12 text-xs font-mono text-cyan-300 opacity-60">
-          <span>₹184.75 ── CMP</span>
+          <span>₹184.75 ── 2 SEP 2026</span>
           <span>VALUATION TARGET: ₹270.00 ──</span>
         </div>
       </div>

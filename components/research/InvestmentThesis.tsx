@@ -43,7 +43,7 @@ export const InvestmentThesis: React.FC = () => {
       icon: <Target className="w-5 h-5 text-cyan-400" />,
       tag: "Margin of Safety",
       description:
-        "At ₹184.75, Zaggle trades at a 55% discount to its 52-week high (₹409.45), offering a 17.9x FY26 P/E and 10.2x EV/EBITDA. The stock is fortified by ₹500.4 Cr in liquid net cash (~20.1% of market cap, or ₹37.20/share in downside cash cushion). Our conservative 5-year explicit FCFF DCF model yields a Base-Case intrinsic fair value of ₹270.00 (+46.1% upside).",
+        "At the 2 Sep 2026 reference price of ₹184.75, Zaggle traded at a 55% discount to its 52-week high (₹409.45), offering a 17.9x FY26 P/E and 10.2x EV/EBITDA. The stock is fortified by ₹500.4 Cr in liquid net cash (~20.1% of market cap, or ₹37.20/share in downside cash cushion). Our conservative 5-year explicit FCFF DCF model yields a Base-Case intrinsic fair value of ₹270.00 (+46.1% upside).",
     },
   ];
 

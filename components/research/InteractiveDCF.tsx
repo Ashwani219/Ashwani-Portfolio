@@ -209,7 +209,7 @@ export const InteractiveDCF: React.FC = () => {
             {calculatedDcf.impliedUpside >= 0 ? "+" : ""}
             {calculatedDcf.impliedUpside.toFixed(1)}%
           </div>
-          <div className="text-[11px] font-mono text-slate-400">vs. CMP ₹{r.currentPrice.toFixed(2)}</div>
+          <div className="text-[11px] font-mono text-slate-400">vs. 2 Sep 2026 price of ₹{r.currentPrice.toFixed(2)}</div>
         </div>
 
         <div>

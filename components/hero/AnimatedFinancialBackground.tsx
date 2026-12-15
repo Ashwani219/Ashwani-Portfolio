@@ -100,7 +100,7 @@ export const AnimatedFinancialBackground: React.FC = () => {
     // Occasional faint market data ticker values
     const tickers: MarketTicker[] = [
       { text: "NIFTY 25,235.90 ▲ +0.45%", x: width * 0.15, y: height * 0.25, alpha: 0.12, speed: 0.2 },
-      { text: "ZAGGLE 184.75 ▲ +46.1% DCF", x: width * 0.75, y: height * 0.35, alpha: 0.14, speed: 0.18 },
+      { text: "ZAGGLE • SEP 2026 RESEARCH", x: width * 0.75, y: height * 0.35, alpha: 0.14, speed: 0.18 },
       { text: "BANK NIFTY 51,412.30 ▲", x: width * 0.45, y: height * 0.72, alpha: 0.10, speed: 0.22 },
       { text: "USD/INR 83.88 ▼ -0.07%", x: width * 0.82, y: height * 0.8, alpha: 0.12, speed: 0.15 },
     ];
