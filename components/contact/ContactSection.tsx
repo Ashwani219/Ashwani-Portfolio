@@ -26,7 +26,7 @@ export const ContactSection: React.FC = () => {
           Let&apos;s Connect
         </h2>
         <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-          Open to opportunities in Equity Research, Financial Analysis, Asset Management, and Quantitative Trading.
+          Open to entry-level roles in trade operations, market risk, and derivatives trading support.
         </p>
       </div>
 

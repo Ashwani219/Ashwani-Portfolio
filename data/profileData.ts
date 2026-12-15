@@ -71,15 +71,15 @@ export const profileData: ProfileData = {
   name: "Ashwani Kumar Singh",
   shortName: "Ashwani K. Singh",
   terminalTag: "AKS / ASHWANI.R",
-  tagline: "Equity Research | Financial Markets | Fundamental Analysis | Technical Analysis | Quantitative Trading",
-  headline: "Turning financial data into structured investment insights.",
+  tagline: "Trade Operations | Market Risk | Derivatives Trading Support",
+  headline: "B.Tech Computer Science graduate with NISM certifications in Equity and Currency Derivatives.",
   supportingText:
-    "I analyze businesses, financial statements, valuation, market trends and price behavior to develop structured, institutional-grade investment views and systematic trading frameworks.",
+    "I’m seeking an entry-level role in trade operations, market risk, or derivatives trading support. My projects cover execution costs, position sizing, and equity research.",
   email: "ak219singh@gmail.com",
   phone: "+91 8535047344",
   location: "Jaipur, Rajasthan, India",
   linkedin: "https://www.linkedin.com/in/ashwani-kumar-singh-580301240",
-  github: "https://github.com/ashwaniksingh",
+  github: "https://github.com/Ashwani219",
   profilePhoto: "/assets/ashwani-photo.jpg",
   education: [
     {
@@ -98,16 +98,18 @@ export const profileData: ProfileData = {
   ],
   experience: [
     {
-      role: "Financial Markets Research & Systematic Trading",
-      organization: "Independent Trader & Research Analyst",
-      period: "2023 – Present",
-      location: "India",
-      bullets: [
-        "Analyzed price trends and market structure in Indian equity derivatives (NSE options and futures).",
-        "Formulated rule-based trade setups combining order flow, support/resistance, moving averages, and volatility breakouts.",
-        "Implemented rigorous position sizing and risk management protocols to protect capital across high-volatility macro regimes.",
-        "Maintained detailed trade logs and performance metrics to continuously optimize expectancy, win rate, and drawdown controls.",
-      ],
+      role: "Intern",
+      organization: "Creatix Institute",
+      period: "Mar 2025 – Jun 2025",
+      location: "Jaipur",
+      bullets: ["Built an Excel tracker to organize candidate records and monitor application status. Maintained candidate details, skills, and hiring updates in the tracker."],
+    },
+    {
+      role: "Intern",
+      organization: "Mission Minded",
+      period: "Apr 2024 – Jun 2024",
+      location: "Jaipur",
+      bullets: ["Helped build a website using HTML, CSS, and JavaScript. Implemented responsive layouts so the site worked across different screen sizes."],
     },
   ],
   certifications: [

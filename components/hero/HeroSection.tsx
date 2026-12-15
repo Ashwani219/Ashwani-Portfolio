@@ -13,7 +13,7 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
 
   return (
-    <section className="relative min-h-[94vh] flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#020306]">
+    <section className="relative min-h-[74vh] flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#020306]">
       {/* 1. Sophisticated Animated Financial Background (Canvas) */}
       <AnimatedFinancialBackground />
 
@@ -30,7 +30,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
           </span>
           <span className="text-xs font-mono font-medium text-slate-300 tracking-wider">
-            EQUITY RESEARCH • FINANCIAL MARKETS • VALUATION MODELING
+            NISM SERIES VIII & I • B.TECH COMPUTER SCIENCE
           </span>
         </div>
 
@@ -38,13 +38,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6">
           <span className="block text-slate-100">{profileData.name.toUpperCase()}</span>
           <span className="block text-xl sm:text-2xl md:text-3xl font-mono text-cyan-400 font-semibold mt-3 tracking-normal">
-            FINANCIAL ANALYST × EQUITY RESEARCH
+            Trade Operations &amp; Market Risk
           </span>
         </h1>
 
         {/* Headline & Positioning */}
         <p className="text-lg sm:text-xl md:text-2xl text-slate-200 font-medium max-w-3xl mx-auto mb-4 leading-relaxed">
-          &ldquo;{profileData.headline}&rdquo;
+          {profileData.headline}
         </p>
 
         <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed font-sans">
@@ -54,10 +54,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
           {/* Call to Action Buttons (Two Main Buttons Only) */}
         <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
           <Link
-            href="/research/zaggle"
+            href="https://ashwani-backtest-case-study.cloudydotterel9.chatgpt.site"
             className="group/btn relative inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs sm:text-sm font-bold tracking-wider transition-all duration-200 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/35 hover:-translate-y-0.5"
           >
-            <span>EXPLORE MY RESEARCH</span>
+            <span>VIEW BACKTESTING CASE STUDY</span>
             <ArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-200" />
             <span className="absolute inset-0 rounded-lg bg-white/20 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-200 pointer-events-none" />
           </Link>
@@ -91,7 +91,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
             <div>
               <div className="text-[10px] font-mono text-slate-400">VALUATION</div>
               <div className="text-xs font-semibold text-white">5-Year FCFF DCF</div>
-              <div className="text-[10px] font-mono text-cyan-400">Base Target: ₹270.00 (+46.1%)</div>
+              <div className="text-[10px] font-mono text-cyan-400">Zaggle research project</div>
             </div>
           </div>
 
@@ -121,10 +121,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
         {/* Scroll Indicator */}
         <div className="mt-12 flex justify-center">
           <Link
-            href="/#markets"
+            href="/#projects"
             className="flex flex-col items-center text-slate-400 hover:text-slate-300 transition-colors"
           >
-            <span className="text-[10px] font-mono tracking-widest mb-1">SCROLL TO TERMINAL</span>
+            <span className="text-[10px] font-mono tracking-widest mb-1">VIEW SELECTED PROJECTS</span>
             <ChevronDown className="w-4 h-4 animate-bounce" />
           </Link>
         </div>

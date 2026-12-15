@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ashwani Kumar Singh | Equity Research & Financial Markets Platform",
+  title: "Ashwani Kumar Singh | Trade Operations & Market Risk",
   description:
-    "Institutional Equity Research, Fundamental Valuation, DCF Models, and Systematic Quantitative Trading by Ashwani Kumar Singh.",
+    "Trade operations, market risk, and derivatives portfolio featuring backtesting, execution-cost analysis, and equity research projects.",
   keywords: [
     "Ashwani Kumar Singh",
     "Equity Research",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ashwani Kumar Singh" }],
   openGraph: {
-    title: "Ashwani Kumar Singh | Equity Research & Financial Markets",
+    title: "Ashwani Kumar Singh | Trade Operations & Market Risk",
     description:
-      "Turning financial data into structured investment insights. Institutional coverage, DCF models, and systematic trading strategies.",
+      "NISM Series VIII and I. Selected projects in backtesting, execution costs, and equity research.",
     type: "website",
     locale: "en_IN",
   },

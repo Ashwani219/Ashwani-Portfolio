@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-xs font-mono text-slate-400">
-              Equity Research • Financial Markets • Fundamental Valuation • Quantitative Trading
+              Trade Operations • Market Risk • Derivatives • Equity Research Projects
             </p>
           </div>
 

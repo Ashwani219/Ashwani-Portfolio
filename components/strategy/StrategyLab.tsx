@@ -102,7 +102,7 @@ export const StrategyLab: React.FC = () => {
 
             <div className="flex items-center space-x-3">
               <span className="text-xs font-mono px-3 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
-                Zero Curve-Fitting: OOS PF 2.42
+                Tested on a separate validation sample
               </span>
             </div>
           </div>

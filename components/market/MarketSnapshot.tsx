@@ -1,150 +1,76 @@
 "use client";
 
-import React, { useState } from "react";
-import { TrendingUp, TrendingDown, Clock, AlertCircle } from "lucide-react";
-import { marketSnapshotData, MarketItem } from "@/data/marketData";
+import { useEffect, useRef, useState } from "react";
 
-export const MarketSnapshot: React.FC = () => {
-  const [hoveredSymbol, setHoveredSymbol] = useState<string | null>(null);
+const quoteLinks = [
+  { label: "Nifty 50 (NSE)", href: "https://www.tradingview.com/symbols/NSE-NIFTY/" },
+  { label: "Bank Nifty (NSE)", href: "https://www.tradingview.com/symbols/NSE-BANKNIFTY/" },
+  { label: "Sensex (BSE)", href: "https://www.tradingview.com/symbols/BSE-SENSEX/" },
+  { label: "Gold futures (MCX, INR)", href: "https://www.tradingview.com/symbols/MCX-GOLD1!/" },
+  { label: "USD/INR", href: "https://www.tradingview.com/symbols/USDINR/" },
+];
 
-  // SVG Sparkline generator
-  const renderSparkline = (points: number[], isPositive: boolean, isHovered: boolean) => {
-    const min = Math.min(...points);
-    const max = Math.max(...points);
-    const range = max - min || 1;
-    const width = 120;
-    const height = 36;
+export function MarketSnapshot() {
+  const widget = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-    const coordinates = points.map((val, idx) => {
-      const x = (idx / (points.length - 1)) * width;
-      const y = height - ((val - min) / range) * (height - 8) - 4;
-      return `${x},${y}`;
+  useEffect(() => {
+    const host = widget.current;
+    if (!host || !enabled) return;
+    const slot = document.createElement("div");
+    slot.className = "tradingview-widget-container__widget";
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
+    script.async = true;
+    script.textContent = JSON.stringify({
+      colorTheme: "dark",
+      dateRange: "1M",
+      locale: "en",
+      isTransparent: true,
+      width: "100%",
+      height: "350",
+      showChart: false,
+      showSymbolLogo: true,
+      tabs: [{ title: "Reference quotes", symbols: [
+        { s: "BSE:SENSEX", d: "Sensex (BSE)" },
+        { s: "OANDA:XAUUSD", d: "Spot gold (USD, OANDA)" },
+      ] }],
     });
-
-    const pathD = `M ${coordinates.join(" L ")}`;
-    const strokeColor = isPositive ? "#10b981" : "#f43f5e";
-
-    return (
-      <svg
-        width={width}
-        height={height}
-        className={`overflow-visible transition-opacity duration-300 ${
-          isHovered ? "opacity-100 drop-shadow-[0_0_8px_rgba(16,185,129,0.3)]" : "opacity-75"
-        }`}
-      >
-        <path
-          d={pathD}
-          fill="none"
-          stroke={strokeColor}
-          strokeWidth={isHovered ? 2.2 : 1.6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  };
+    script.onerror = () => setFailed(true);
+    host.replaceChildren(slot, script);
+    return () => host.replaceChildren();
+  }, [enabled]);
 
   return (
-    <section id="markets" className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Header with Timestamp & Notice */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#1a2336] mb-6 gap-3">
-        <div>
-          <div className="flex items-center space-x-2">
-            <h2 className="text-xs font-mono font-bold tracking-wider text-cyan-400 uppercase">
-              MARKET PULSE & MACRO SNAPSHOT
-            </h2>
-            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center space-x-1">
-              <AlertCircle className="w-3 h-3" />
-              <span>DEMO / SAMPLE DATA</span>
-            </span>
+    <section id="markets" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="fin-card rounded-xl border border-[#1e293b] p-5 sm:p-7">
+        <h2 className="text-xl font-bold text-white sm:text-2xl">Market Reference</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-400">
+          TradingView quotes update from the provider and may be delayed or end of day. Use the direct links for NSE, MCX, and exact contract details. Spot gold in USD is not MCX gold futures in INR.
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-3 text-sm">
+          {quoteLinks.map(({ label, href }) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className="inline-block rounded-md border border-slate-700 px-3 py-2 text-cyan-300 hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-cyan-400">{label}</a>
+            </li>
+          ))}
+        </ul>
+        {!enabled && (
+          <button type="button" onClick={() => setEnabled(true)} className="mt-4 rounded-md border border-slate-600 px-3 py-2 text-sm text-slate-200 hover:border-cyan-400">
+            Load TradingView quotes
+          </button>
+        )}
+        {enabled && (
+          <div className="mt-4">
+            <div ref={widget} className="tradingview-widget-container" aria-label="TradingView market quotes" />
+            <p className="tradingview-widget-copyright text-sm text-slate-400">
+              <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer" className="text-cyan-300">Market data by TradingView</a>
+            </p>
+            {failed && <p className="mt-2 text-sm text-slate-300" role="status">Quotes could not load here. Use the direct links above.</p>}
           </div>
-          <p className="text-sm text-slate-400 mt-1">
-            Tracking key benchmark indices, commodities, and currency pairs.
-          </p>
-        </div>
-
-        <div className="flex items-center space-x-2 text-xs font-mono text-slate-400 bg-[#0d121f] px-3 py-1.5 rounded border border-[#1a2336]">
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
-          <span>Last Updated: {marketSnapshotData.lastUpdated}</span>
-        </div>
-      </div>
-
-      {/* Snapshot Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {marketSnapshotData.indices.map((item: MarketItem) => {
-          const isHovered = hoveredSymbol === item.symbol;
-          return (
-            <div
-              key={item.symbol}
-              onMouseEnter={() => setHoveredSymbol(item.symbol)}
-              onMouseLeave={() => setHoveredSymbol(null)}
-              className={`p-4 rounded-xl fin-card relative overflow-hidden transition-all duration-200 cursor-default ${
-                isHovered
-                  ? "transform -translate-y-1 border-cyan-500/40 bg-[#101728] shadow-lg shadow-black/60"
-                  : ""
-              }`}
-            >
-              {/* Category & Status */}
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-mono uppercase text-slate-400 bg-[#162032] px-1.5 py-0.5 rounded">
-                  {item.category}
-                </span>
-                <span
-                  className={`text-[11px] font-mono font-semibold flex items-center space-x-0.5 ${
-                    item.isPositive ? "text-emerald-400" : "text-rose-400"
-                  }`}
-                >
-                  {item.isPositive ? (
-                    <TrendingUp className="w-3 h-3 inline mr-0.5" />
-                  ) : (
-                    <TrendingDown className="w-3 h-3 inline mr-0.5" />
-                  )}
-                  {item.change}
-                </span>
-              </div>
-
-              {/* Symbol & Name */}
-              <div className="mb-2">
-                <div className="font-mono-num font-bold text-base text-white">{item.symbol}</div>
-                <div className="text-[11px] text-slate-400 truncate">{item.name}</div>
-              </div>
-
-              {/* Price & Change Value */}
-              <div className="flex items-baseline space-x-2 mb-3">
-                <span className="font-mono-num text-xl font-bold text-slate-100">{item.price}</span>
-                <span
-                  className={`font-mono text-xs ${
-                    item.isPositive ? "text-emerald-400" : "text-rose-400"
-                  }`}
-                >
-                  {item.changeValue}
-                </span>
-              </div>
-
-              {/* Sparkline */}
-              <div className="flex justify-center pt-1 pb-2">
-                {renderSparkline(item.sparkline, item.isPositive, isHovered)}
-              </div>
-
-              {/* Extended Info on Hover / Footer */}
-              <div
-                className={`pt-2 border-t border-[#1a2336] grid grid-cols-2 text-[10px] font-mono text-slate-400 transition-opacity duration-200 ${
-                  isHovered ? "opacity-100 text-slate-300" : "opacity-60"
-                }`}
-              >
-                <div>
-                  <span className="text-slate-400">24H H: </span>
-                  <span className="text-slate-200">{item.high24h}</span>
-                </div>
-                <div className="text-right">
-                  <span className="text-slate-400">24H L: </span>
-                  <span className="text-slate-200">{item.low24h}</span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        )}
       </div>
     </section>
   );
-};
+}

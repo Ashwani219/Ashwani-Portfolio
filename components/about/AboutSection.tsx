@@ -25,7 +25,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
           About Ashwani Kumar Singh
         </h2>
         <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-          Combining computer science engineering discipline with institutional equity research and systematic trading.
+          Computer science, derivatives knowledge, and independent market research.
         </p>
       </div>
 
@@ -87,13 +87,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
               <span>Positioning & Background</span>
             </h3>
             <p className="text-sm text-slate-300 leading-relaxed font-sans">
-              I am a <strong>Computer Science Engineering graduate</strong> from Poornima Institute of Engineering and Technology, Jaipur (Class of 2026), with a dedicated focus on <strong>equity research, financial statements, and quantitative trading systems</strong>.
+              I am a <strong>Computer Science Engineering graduate</strong> from Poornima Institute of Engineering and Technology, Jaipur (Class of 2026), with an interest in <strong>trade operations, market risk, and derivatives trading support</strong>.
             </p>
             <p className="text-sm text-slate-300 leading-relaxed font-sans">
-              Holding <strong>Dual NISM Certifications</strong> in Equity Derivatives (Series VIII, 76.5%) and Currency Derivatives (Series I, 73.0%), I blend programmatic rigor—Python data manipulation, algorithmic backtesting, and automated risk controls—with fundamental valuation techniques including 5-year explicit FCFF DCF models, forensic EBIT reconciliations, and peer multiple benchmarking.
+              I hold <strong>NISM certifications in Equity Derivatives (Series VIII) and Currency Derivatives (Series I)</strong>. I use MetaTrader 5 and TradingView to backtest strategies and review entries, exits, and drawdowns.
             </p>
             <p className="text-sm text-slate-300 leading-relaxed font-sans">
-              My goal is to contribute institutional rigor, data integrity, and high-conviction analysis to an entry-level role in equity research, asset management, or quantitative trading operations.
+              My projects include a Python backtester and an Equity Research Terminal. I’m interested in how trading desks monitor exposure, reconcile trades, and manage risk.
             </p>
           </div>
 
@@ -118,7 +118,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
             <div className="fin-card p-5 rounded-xl border border-[#1e293b] space-y-3">
               <div className="flex items-center space-x-2 text-xs font-mono text-emerald-400">
                 <ShieldCheck className="w-4 h-4" />
-                <span>MARKET EXPERIENCE</span>
+                <span>INTERNSHIPS</span>
               </div>
               {profileData.experience.map((exp, idx) => (
                 <div key={idx} className="border-l-2 border-emerald-500/40 pl-3 space-y-1.5">
@@ -127,7 +127,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenResume }) => {
                     {exp.organization} • {exp.period}
                   </div>
                   <p className="text-xs text-slate-400 font-sans leading-relaxed">
-                    Active trader and researcher analyzing Indian equity derivatives (NSE options & futures) with strict position sizing, stop-loss rules, and risk-reward optimization.
+                    {exp.bullets.join(" ")}
                   </p>
                 </div>
               ))}

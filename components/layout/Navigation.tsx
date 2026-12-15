@@ -35,10 +35,10 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenSearch, onOpenResu
   }, [onOpenSearch]);
 
   const navLinks = [
-    { label: "MARKETS", href: "/#markets" },
+    { label: "PROJECTS", href: "/#projects" },
     { label: "RESEARCH", href: "/#research" },
     { label: "ANALYSIS", href: "/#strategy-lab" },
-    { label: "PROCESS", href: "/#process" },
+    { label: "MARKETS", href: "/#markets" },
     { label: "ABOUT", href: "/#about" },
     { label: "CONTACT", href: "/#contact" },
   ];
@@ -64,7 +64,7 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenSearch, onOpenResu
                   ASHWANI.R
                 </span>
                 <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-[#090b10] text-slate-300 border border-[#1f2636] tracking-wider">
-                  EQUITY RESEARCH
+                  PORTFOLIO
                 </span>
               </div>
             </div>
@@ -87,9 +87,9 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenSearch, onOpenResu
           <div className="hidden lg:flex items-center space-x-4">
             {/* Market Status Pill */}
             <div className="flex items-center space-x-2 px-2.5 py-1 rounded-full bg-[#0d121f] border border-[#1e293b] text-[11px] font-mono text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="h-2 w-2 rounded-full bg-slate-400"></span>
               <span>MARKET DATA</span>
-              <span className="text-[9px] text-slate-400 bg-slate-800/80 px-1 py-0.2 rounded">SAMPLE</span>
+              <span className="text-[9px] text-slate-400 bg-slate-800/80 px-1 py-0.2 rounded">REFERENCE</span>
             </div>
 
             {/* Quick Search Trigger */}
@@ -143,7 +143,7 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenSearch, onOpenResu
               <span className="text-xs font-mono text-slate-400">NAVIGATION MENU</span>
               <div className="flex items-center space-x-1.5 text-[11px] font-mono text-emerald-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>DATA ACTIVE</span>
+                <span>PORTFOLIO</span>
               </div>
             </div>
             {navLinks.map((link) => (
@@ -170,7 +170,7 @@ export const Navigation: React.FC<NavigationProps> = ({ onOpenSearch, onOpenResu
               <span>VIEW RESUME</span>
             </button>
             <p className="text-[11px] font-mono text-slate-400 text-center">
-              Ashwani Kumar Singh • Equity Research & Markets
+              Ashwani Kumar Singh • Trade Operations & Market Risk
             </p>
           </div>
         </div>

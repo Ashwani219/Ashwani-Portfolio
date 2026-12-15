@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { SelectedProjects } from "@/components/research/SelectedProjects";
 import { MarketSnapshot } from "@/components/market/MarketSnapshot";
 import { FeaturedResearch } from "@/components/research/FeaturedResearch";
 import { StrategyLab } from "@/components/strategy/StrategyLab";
@@ -33,8 +34,7 @@ export default function HomePage() {
           onOpenResume={() => setIsResumeOpen(true)}
         />
 
-        {/* 2. Macro & Index Market Pulse */}
-        <MarketSnapshot />
+        <SelectedProjects />
 
         {/* 3. Featured Flagship Equity Research */}
         <FeaturedResearch />
@@ -47,6 +47,8 @@ export default function HomePage() {
 
         {/* 6. Professional Bio, Certifications, and Skills Matrix */}
         <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
+
+        <MarketSnapshot />
 
         {/* 7. Resume Dossier CTA */}
         <ResumeCTA onOpenResume={() => setIsResumeOpen(true)} />

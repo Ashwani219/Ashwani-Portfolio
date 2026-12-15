@@ -53,7 +53,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
               {profileData.name}
             </h1>
             <div className="text-xs sm:text-sm font-mono text-cyan-400 font-semibold mt-1 tracking-widest print:text-black uppercase">
-              EQUITY RESEARCH | DERIVATIVES | FINANCIAL MARKETS
+              TRADE OPERATIONS | MARKET RISK | DERIVATIVES
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-slate-400 print:text-black mt-3">
               <span>{profileData.phone}</span>
@@ -76,7 +76,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({ isOpen, on
               ABOUT ME
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
-              B.Tech Computer Science graduate with a strong foundation in financial markets, technical analysis, and Python-based data handling. Dual NISM certified in Equity and Currency Derivatives, combining software engineering capabilities with analytical market research. Eager to contribute technical rigor and a passion for finance to an entry-level role in equity research, financial analysis, or trading operations.
+              B.Tech Computer Science graduate with NISM certifications in Equity and Currency Derivatives. Seeking an entry-level role in trade operations, market risk, or derivatives trading support. Independent projects cover backtesting, execution costs, and equity research.
             </p>
           </div>
 
