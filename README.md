@@ -42,6 +42,11 @@ A personal portfolio built with **Next.js + TypeScript** to showcase equity rese
 
 ## 🔎 Featured Research
 
+### [CDSL | The price of account growth](research/cdsl)
+A five-year financial review of India's depository market, with a CDSL vs NSDL comparison, earnings scenarios and a reverse valuation.
+
+[Read the illustrated report](research/cdsl/CDSL-Research.pdf) &middot; [Explore the model](research/cdsl/model.py) &middot; [View forecasts](research/cdsl/forecast.csv)
+
 ### Zaggle Equity Research
 An interactive equity-research experience covering company fundamentals, valuation, peer analysis, technical analysis, and investment thesis development.
 

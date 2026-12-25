@@ -1,0 +1,4 @@
+case,exit_pe,discount_pct,eps_cagr_pct,required_cagr_ex_div_pct,pv_price,pv_dividends,total_pv,reference_price
+Bear,25,12.0,-1.84,31.2,320.68,42.64,363.32,1368
+Base,40,12.0,9.98,19.43,906.16,58.61,964.77,1368
+Bull,55,12.0,17.35,12.06,1722.88,71.59,1794.47,1368
