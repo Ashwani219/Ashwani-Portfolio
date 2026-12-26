@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldAlert, Award, TrendingUp, DollarSign, Layers, ChevronRight } from "lucide-react";
+import { ArrowRight, Award, Layers } from "lucide-react";
 import { zaggleResearchReport } from "@/data/companyData";
 
 export const FeaturedResearch: React.FC = () => {
@@ -77,9 +77,6 @@ export const FeaturedResearch: React.FC = () => {
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                 VIEW: {zaggleResearchReport.investmentView}
               </span>
-              <div className="text-[11px] font-mono text-slate-400 mt-1">
-                Horizon: 18–24 Months
-              </div>
             </div>
           </div>
 
@@ -93,7 +90,7 @@ export const FeaturedResearch: React.FC = () => {
               <div className="text-[10px] font-mono text-slate-400">52W: ₹154 - ₹409</div>
             </div>
             <div>
-              <div className="text-[10px] font-mono text-slate-400 uppercase">12-18M TARGET (DCF)</div>
+              <div className="text-[10px] font-mono text-slate-400 uppercase">DCF TARGET AT PUBLICATION</div>
               <div className="font-mono-num text-lg font-bold text-cyan-400">
                 ₹{zaggleResearchReport.targetPrice.toFixed(2)}
               </div>

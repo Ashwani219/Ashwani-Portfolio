@@ -14,7 +14,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import { zaggleResearchReport } from "@/data/companyData";
-import { BarChart3, TrendingUp, AlertTriangle } from "lucide-react";
+import { BarChart3, AlertTriangle } from "lucide-react";
 
 export const FinancialCharts: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"revenue" | "margins" | "cashflow">("revenue");
@@ -139,7 +139,7 @@ export const FinancialCharts: React.FC = () => {
                   fontSize: "12px",
                   fontFamily: "monospace",
                 }}
-                formatter={(val: any) => [`${val}%`, ""]}
+                formatter={(value, name) => [`${value}%`, name]}
               />
               <Legend wrapperStyle={{ fontSize: "12px", fontFamily: "monospace", paddingTop: "10px" }} />
               <Line

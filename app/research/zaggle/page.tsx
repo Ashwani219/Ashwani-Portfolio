@@ -7,17 +7,7 @@ import {
   Calendar,
   User,
   ShieldCheck,
-  TrendingUp,
-  Download,
   Printer,
-  ChevronRight,
-  Calculator,
-  BarChart3,
-  Layers,
-  Activity,
-  AlertTriangle,
-  Bot,
-  ExternalLink,
 } from "lucide-react";
 import { zaggleResearchReport } from "@/data/companyData";
 import { Navigation } from "@/components/layout/Navigation";
@@ -31,7 +21,7 @@ import { PeerComparisonTable } from "@/components/research/PeerComparisonTable";
 import { TechnicalAnalysisView } from "@/components/research/TechnicalAnalysisView";
 import { StrategicMAPortfolio } from "@/components/research/StrategicMAPortfolio";
 import { RiskMatrixScorecard } from "@/components/research/RiskMatrixScorecard";
-import { AiResearchAssistant } from "@/components/research/AiResearchAssistant";
+import { ReportFaq } from "@/components/research/ReportFaq";
 import { ResearchTerminalModal } from "@/components/layout/ResearchTerminalModal";
 import { ResumeViewerModal } from "@/components/resume/ResumeViewerModal";
 
@@ -126,7 +116,7 @@ export default function ZaggleResearchPage() {
                 <span className="font-mono-num text-xl font-bold text-white">₹{r.currentPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-xs font-mono text-slate-400">12-18M DCF TARGET:</span>
+                <span className="text-xs font-mono text-slate-400">DCF TARGET AT PUBLICATION:</span>
                 <div className="text-right">
                   <span className="font-mono-num text-2xl font-extrabold text-cyan-300">₹{r.targetPrice.toFixed(2)}</span>
                   <div className="text-xs font-mono font-bold text-emerald-400">+{r.expectedUpside}% Implied Upside</div>
@@ -208,8 +198,8 @@ export default function ZaggleResearchPage() {
           <a href="#risks" className="px-3 py-1.5 rounded hover:bg-[#131b2e] hover:text-cyan-400 whitespace-nowrap">
             10. Risk Matrix
           </a>
-          <a href="#ai-assistant" className="px-3 py-1.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/40 hover:bg-purple-900/40 whitespace-nowrap">
-            11. Ask AI Assistant
+          <a href="#report-faq" className="px-3 py-1.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/40 hover:bg-purple-900/40 whitespace-nowrap">
+            11. Report FAQ
           </a>
         </div>
 
@@ -362,13 +352,13 @@ export default function ZaggleResearchPage() {
           <RiskMatrixScorecard />
         </section>
 
-        {/* 11. AI Assistant */}
-        <section id="ai-assistant" className="space-y-4 pt-6">
+        {/* 11. Report FAQ */}
+        <section id="report-faq" className="space-y-4 pt-6">
           <div className="flex items-center space-x-2 text-xs font-mono text-cyan-400">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
-            <span>SECTION 11: AI RESEARCH ASSISTANT (INTERACTIVE Q&A)</span>
+            <span>SECTION 11: REPORT FAQ</span>
           </div>
-          <AiResearchAssistant />
+          <ReportFaq />
         </section>
       </main>
 

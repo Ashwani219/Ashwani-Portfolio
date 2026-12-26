@@ -1,20 +1,8 @@
-"use client";
-
-import React, { useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle2, Terminal } from "lucide-react";
-import { LinkedinIcon, GithubIcon } from "@/components/ui/Icons";
+import { Mail, Phone, MapPin, Terminal } from "lucide-react";
+import { LinkedinIcon } from "@/components/ui/Icons";
 import { profileData } from "@/data/profileData";
 
-export const ContactSection: React.FC = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", organization: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
-  };
-
+export function ContactSection() {
   return (
     <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
       <div className="pb-4 border-b border-[#1a2336]">
@@ -86,85 +74,25 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Message Form */}
-        <div className="lg:col-span-7 fin-card p-6 sm:p-8 rounded-xl border border-[#1e293b]">
-          {submitted ? (
-            <div className="py-12 text-center space-y-3">
-              <div className="h-12 w-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/40">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-white">Message Transmitted</h3>
-              <p className="text-xs font-mono text-slate-400 max-w-md mx-auto">
-                Thank you for reaching out. I will review your message and reply promptly.
-              </p>
-              <button
-                onClick={() => setSubmitted(false)}
-                className="mt-4 px-4 py-2 rounded bg-[#131b2e] text-xs font-mono text-cyan-400 hover:text-white cursor-pointer"
-              >
-                Send Another Message
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-400">YOUR NAME *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Rahul Sharma"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#07090e] border border-[#1a2336] text-xs font-mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-400">YOUR EMAIL *</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="name@firm.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#07090e] border border-[#1a2336] text-xs font-mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono text-slate-400">FIRM / INSTITUTION</label>
-                <input
-                  type="text"
-                  value={formData.organization}
-                  onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                  placeholder="e.g. Asset Management / Brokerage / Research Firm"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#07090e] border border-[#1a2336] text-xs font-mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono text-slate-400">INQUIRY / MESSAGE *</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Discuss an equity research role, quantitative strategy, or research inquiry..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#07090e] border border-[#1a2336] text-xs font-mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-lg shadow-cyan-500/20"
-              >
-                <span>TRANSMIT INQUIRY</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          )}
+        <div className="lg:col-span-7 fin-card p-6 sm:p-8 rounded-xl border border-[#1e293b] flex flex-col items-start justify-center gap-4">
+          <div className="rounded-lg bg-cyan-500/10 p-3 text-cyan-300">
+            <Mail className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <h3 className="text-xl font-bold text-white">Start a conversation</h3>
+          <p className="max-w-md text-sm leading-relaxed text-slate-300">
+            For roles, research questions, or collaboration, send me an email. The link opens a draft in your email app. You’ll need to send it there.
+          </p>
+          <a
+            href={`mailto:${profileData.email}?subject=Portfolio%20inquiry`}
+            className="rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+          >
+            Open email draft
+          </a>
+          <p className="max-w-md text-sm leading-relaxed text-slate-400">
+            If no email app opens, copy the address from Contact Details or use LinkedIn.
+          </p>
         </div>
       </div>
     </section>
   );
-};
+}
