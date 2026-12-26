@@ -90,8 +90,10 @@ This portfolio is designed to combine **finance and technology** into a practica
 
 ## 🚀 Run Locally
 
+Use Node.js 24 LTS (Next.js requires at least 20.9) and npm.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -125,3 +127,5 @@ Finance & Technology enthusiast focused on equity research, financial markets, q
 ---
 
 ⭐ Built to present research and projects in a clear, analytical, and professional format.
+
+Run `npm run lint` and `npm run build` to check the app before opening a PR.

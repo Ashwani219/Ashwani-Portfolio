@@ -14,15 +14,18 @@ export const MarketTerminalTransition: React.FC<MarketTerminalTransitionProps> =
   onComplete,
   targetUrl = "/research/zaggle",
 }) => {
+  if (!isActive) return null;
+  return <ActiveMarketTransition onComplete={onComplete} targetUrl={targetUrl} />;
+};
+
+function ActiveMarketTransition({
+  onComplete,
+  targetUrl,
+}: Omit<MarketTerminalTransitionProps, "isActive"> & { targetUrl: string }) {
   const router = useRouter();
-  const [phase, setPhase] = useState<number>(0); // 0: Idle, 1: Click, 2: Candlesticks Forward, 3: Fullscreen, 4: Glass Crack, 5: Shatter, 6: Reveal
+  const [phase, setPhase] = useState(1); // 1: Click, 2: Candlesticks Forward, 3: Fullscreen, 4: Glass Crack, 5: Shatter, 6: Reveal
 
   useEffect(() => {
-    if (!isActive) {
-      setPhase(0);
-      return;
-    }
-
     // Check for prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
@@ -30,9 +33,6 @@ export const MarketTerminalTransition: React.FC<MarketTerminalTransitionProps> =
       if (onComplete) onComplete();
       return;
     }
-
-    // Phase 1: Click response & freeze interaction (0.0s - 0.2s)
-    setPhase(1);
 
     // Phase 2: Candlesticks surge forward (0.2s - 0.7s)
     const t2 = setTimeout(() => setPhase(2), 200);
@@ -64,9 +64,7 @@ export const MarketTerminalTransition: React.FC<MarketTerminalTransitionProps> =
       clearTimeout(t6);
       clearTimeout(tEnd);
     };
-  }, [isActive, targetUrl, router, onComplete]);
-
-  if (!isActive && phase === 0) return null;
+  }, [targetUrl, router, onComplete]);
 
   return (
     <div
@@ -218,4 +216,4 @@ export const MarketTerminalTransition: React.FC<MarketTerminalTransitionProps> =
       </div>
     </div>
   );
-};
+}
